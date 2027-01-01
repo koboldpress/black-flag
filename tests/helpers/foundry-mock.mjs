@@ -209,8 +209,8 @@ export function resetFoundryMock() {
 	globalThis.CONFIG.BlackFlag = {
 		startingWealth: { currency: "gp" },
 		currencies: {
-			gp: { uuid: "Compendium.black-flag.currencies.Item.gp" },
-			sp: { uuid: "Compendium.black-flag.currencies.Item.sp" },
+			gp: { uuid: "Compendium.black-flag.currencies.Item.gp", default: true },
+			sp: { uuid: "Compendium.black-flag.currencies.Item.sp", default: true },
 			cp: { uuid: "Compendium.black-flag.currencies.Item.cp" },
 			ep: { uuid: "Compendium.black-flag.currencies.Item.ep" },
 			pp: { uuid: "Compendium.black-flag.currencies.Item.pp" }
@@ -323,6 +323,7 @@ globalThis.DocumentSheet = MockApplication;
 globalThis.HTMLElement = globalThis.HTMLElement ?? class MockHTMLElement {};
 globalThis.customElements = globalThis.customElements ?? { define: () => {}, get: () => undefined };
 globalThis._loc = key => String(key);
+globalThis._replace = value => value;
 globalThis.fromUuid = async uuid => uuidRegistry.get(uuid) ?? null;
 globalThis.fromUuidSync = uuid => uuidRegistry.get(uuid) ?? null;
 globalThis.game = {

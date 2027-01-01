@@ -47,7 +47,7 @@ export default class EquipmentFlow extends AdvancementFlow {
 					await advancement?.apply(this.levels, { assignments: result.assignments[type] });
 				}
 			} else if (result.wealth) {
-				result.advancements.class?.apply(this.levels, { wealth: result.wealth });
+				await result.advancements.class?.apply(this.levels, { wealth: result.wealth });
 			}
 		}
 	}
