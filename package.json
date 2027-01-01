@@ -11,6 +11,7 @@
 		"lint:fix": "eslint --ext .mjs ./code --fix",
 		"prettier": "npx prettier . --check",
 		"prettier:fix": "npx prettier . --write",
+		"test": "node --import ./tests/helpers/foundry-mock.mjs --test tests/**/*.test.mjs",
 		"watch": "rollup --config --watch",
 		"prepare": "husky"
 	},
