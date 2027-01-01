@@ -75,9 +75,10 @@ export default class EquipmentAdvancement extends Advancement {
 
 	/** @override */
 	configuredForLevel(levels) {
-		return (
+		return Boolean(
 			this.value.mode ||
-			this.actor.system.progression.levels[1]?.class?.system.advancement.byType("equipment")[0]?.value.wealth
+				this.actor.system.progression.levels[1]?.class?.system.advancement.byType("equipment")[0]?.value.mode ===
+					"wealth"
 		);
 	}
 
@@ -157,8 +158,10 @@ export default class EquipmentAdvancement extends Advancement {
 				// Otherwise add a new item
 				else {
 					const uuid = CONFIG.BlackFlag.currencies[currency]?.uuid;
-					const itemData = (await fromUuid(uuid)).toObject();
-					itemData.system.quantity = data.wealth;
+					const doc = uuid ? await fromUuid(uuid) : null;
+					if (!doc) continue;
+					const itemData = doc.toObject();
+					itemData.system.quantity = amount;
 					toCreate.push(itemData);
 				}
 			}
@@ -191,7 +194,7 @@ export default class EquipmentAdvancement extends Advancement {
 		if (toDelete.length) await this.actor.deleteEmbeddedDocuments("Item", toDelete, { render: false });
 		if (toUpdate.length) await this.actor.updateEmbeddedDocuments("Item", toUpdate, { render });
 		return await this.actor.update({
-			[this.valueKeyPath]: { added: [], contained: [], currency: _replace({}), mode: "equipment" }
+			[this.valueKeyPath]: { added: [], contained: [], currency: _replace({}), mode: "" }
 		});
 	}
 }
